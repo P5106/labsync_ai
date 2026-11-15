@@ -1,0 +1,8 @@
+.env
+.git
+**/node_modules
+frontend/build
+**/__pycache__
+data/raw
+data/processed/firms_parts
+backend/tests

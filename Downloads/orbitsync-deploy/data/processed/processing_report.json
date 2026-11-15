@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "generated_at": "2026-11-14T10:53:38+00:00",
+  "duplicate_rule": {
+    "text": "Same satellite + same acquisition date + same acquisition time (UTC) + identical latitude/longitude (5 decimals, ~1 m). Highest-confidence row kept. Nearby but different pixels, other satellites and later overpasses are never removed.",
+    "key": [
+      "satellite",
+      "acq_date (UTC)",
+      "acq_time (UTC, HHMM)",
+      "latitude (5 dp)",
+      "longitude (5 dp)"
+    ],
+    "keep": "the row with the highest confidence (ties: first occurrence)",
+    "never_removed": [
+      "nearby but different pixels (possibly two real fires)",
+      "the same place seen by a different satellite",
+      "the same place on a later overpass"
+    ],
+    "skipped_without_acq_time": true
+  },
+  "totals": {
+    "rows_downloaded": 46590384,
+    "rows_kept": 39301605,
+    "removed_in_total": 7288779,
+    "duplicates_removed": null,
+    "parts": 60,
+    "parts_with_duplicate_stats": 0,
+    "cell_day_rows": 8895548
+  },
+  "by_source": [
+    {
+      "group": "modis",
+      "name": "MODIS (Terra + Aqua)",
+      "parts": 36,
+      "parts_with_dup_stats": 0,
+      "rows_downloaded": 11985563,
+      "rows_kept": 10856250,
+      "duplicates_removed": null,
+      "low_confidence_removed": null,
+      "type_removed": 0,
+      "removed_in_total": 1129313
+    },
+    {
+      "group": "snpp",
+      "name": "Suomi NPP (VIIRS)",
+      "parts": 24,
+      "parts_with_dup_stats": 0,
+      "rows_downloaded": 34604821,
+      "rows_kept": 28445355,
+      "duplicates_removed": null,
+      "low_confidence_removed": null,
+      "type_removed": 0,
+      "removed_in_total": 6159466
+    }
+  ],
+  "by_satellite": [
+    {
+      "id": 0,
+      "name": "Terra",
+      "family": "MODIS",
+      "res_m": 1000,
+      "cell_days": 1289049,
+      "detections": 3112956,
+      "high_confidence": 1002287,
+      "nominal_confidence": 2110669,
+      "low_confidence_dropped": null,
+      "frp_total_mw": 119696208.0,
+      "first_day": "2023-12-01",
+      "last_day": "2026-11-13"
+    },
+    {
+      "id": 1,
+      "name": "Aqua",
+      "family": "MODIS",
+      "res_m": 1000,
+      "cell_days": 2592279,
+      "detections": 7743294,
+      "high_confidence": 2159017,
+      "nominal_confidence": 5584277,
+      "low_confidence_dropped": null,
+      "frp_total_mw": 332219232.0,
+      "first_day": "2023-12-01",
+      "last_day": "2026-11-13"
+    },
+    {
+      "id": 2,
+      "name": "Suomi NPP",
+      "family": "VIIRS",
+      "res_m": 375,
+      "cell_days": 5014220,
+      "detections": 28445355,
+      "high_confidence": 1827207,
+      "nominal_confidence": 26618148,
+      "low_confidence_dropped": null,
+      "frp_total_mw": 269114112.0,
+      "first_day": "2024-12-01",
+      "last_day": "2026-11-02"
+    },
+    {
+      "id": 3,
+      "name": "NOAA-20",
+      "family": "VIIRS",
+      "res_m": 375,
+      "cell_days": 0,
+      "detections": 0,
+      "high_confidence": 0,
+      "nominal_confidence": 0,
+      "low_confidence_dropped": null,
+      "frp_total_mw": 0.0,
+      "first_day": null,
+      "last_day": null
+    },
+    {
+      "id": 4,
+      "name": "NOAA-21",
+      "family": "VIIRS",
+      "res_m": 375,
+      "cell_days": 0,
+      "detections": 0,
+      "high_confidence": 0,
+      "nominal_confidence": 0,
+      "low_confidence_dropped": null,
+      "frp_total_mw": 0.0,
+      "first_day": null,
+      "last_day": null
+    }
+  ],
+  "api_csv_overlap": {
+    "rule": "If a (satellite, day) exists both in an API part and in a raw CSV, the API part wins and the CSV cell-days of that satellite-day are dropped, so nothing is counted twice.",
+    "csv_cell_days_dropped": null
+  },
+  "fields_recorded": {
+    "low_confidence_counts": false,
+    "acquisition_time_range": false
+  },
+  "legacy_note": "60 of 60 monthly parts were written before duplicate handling existed, so their duplicate counts were not recorded. Re-download them with `python -m ml.s0_fetch_firms --upgrade-schema` (then `python -m ml.run_pipeline --force`) to record exact duplicate counts, low-confidence counts and acquisition-time ranges."
+}

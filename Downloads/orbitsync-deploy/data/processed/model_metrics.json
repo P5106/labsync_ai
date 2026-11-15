@@ -1,0 +1,232 @@
+{
+  "harmonizer": {
+    "reference_sensor": "VIIRS",
+    "trained_on": {
+      "from": "2023-12-01",
+      "to": "2026-03-14",
+      "rows": 1305478
+    },
+    "tested_on": {
+      "from": "2026-03-21",
+      "to": "2026-11-13",
+      "rows": 660095,
+      "rows_incl_modis_empty_cells": 1942012
+    },
+    "targets": {
+      "count": {
+        "raw_modis": {
+          "mae_celldays": 8.1494,
+          "r2_celldays": 0.0267,
+          "r_log_blockweek": 0.8979,
+          "total_bias_pct": -90.2,
+          "mdape_blockweek_pct": 91.1,
+          "n_blockweeks": 20856
+        },
+        "scale": {
+          "mae_celldays": 7.2889,
+          "r2_celldays": 0.4668,
+          "r_log_blockweek": 0.8786,
+          "total_bias_pct": -11.99,
+          "mdape_blockweek_pct": 39.2,
+          "n_blockweeks": 20856
+        },
+        "powerlaw": {
+          "mae_celldays": 6.7818,
+          "r2_celldays": 0.4695,
+          "r_log_blockweek": 0.8897,
+          "total_bias_pct": -44.85,
+          "mdape_blockweek_pct": 56.9,
+          "n_blockweeks": 20856
+        },
+        "ml": {
+          "mae_celldays": 7.0779,
+          "r2_celldays": 0.4037,
+          "r_log_blockweek": 0.8812,
+          "total_bias_pct": -20.11,
+          "mdape_blockweek_pct": 44.7,
+          "n_blockweeks": 20856,
+          "poisson_deviance": 11.2768
+        }
+      },
+      "frp": {
+        "raw_modis": {
+          "mae_celldays": 83.3315,
+          "r2_celldays": 0.2884,
+          "r_log_blockweek": 0.8665,
+          "total_bias_pct": -59.91,
+          "mdape_blockweek_pct": 71.1,
+          "n_blockweeks": 20844
+        },
+        "scale": {
+          "mae_celldays": 90.9286,
+          "r2_celldays": -0.1353,
+          "r_log_blockweek": 0.8564,
+          "total_bias_pct": -15.59,
+          "mdape_blockweek_pct": 52.5,
+          "n_blockweeks": 20844
+        },
+        "powerlaw": {
+          "mae_celldays": 83.314,
+          "r2_celldays": 0.3122,
+          "r_log_blockweek": 0.8658,
+          "total_bias_pct": -67.64,
+          "mdape_blockweek_pct": 71.9,
+          "n_blockweeks": 20844
+        },
+        "ml": {
+          "mae_celldays": 86.6906,
+          "r2_celldays": 0.3109,
+          "r_log_blockweek": 0.8518,
+          "total_bias_pct": -21.67,
+          "mdape_blockweek_pct": 43.6,
+          "n_blockweeks": 20856,
+          "poisson_deviance": 169.6133
+        }
+      }
+    },
+    "sensor_ratio": {
+      "viirs_per_platform_over_modis_per_platform_counts": 9.393,
+      "viirs_over_modis_frp": 2.237,
+      "global_scale_cnt": 5.4452,
+      "global_scale_frp": 1.4594,
+      "powerlaw_count": {
+        "a": 0.3144,
+        "b": 1.4543
+      }
+    },
+    "coverage_gap": {
+      "viirs_count_share_in_modis_empty_cells_pct": 40.3,
+      "viirs_frp_share_in_modis_empty_cells_pct": 32.0,
+      "count": {
+        "edges": [
+          -90.0,
+          -60.0,
+          -40.0,
+          -20.0,
+          0.0,
+          20.0,
+          40.0,
+          60.0,
+          90.0
+        ],
+        "factors": [
+          1.6492088496116608,
+          1.306385381377682,
+          1.655502180440694,
+          1.5682124192305824,
+          1.7481204347051487,
+          2.3036084996853923,
+          1.2732782737743156,
+          1.283714326887666
+        ],
+        "global": 1.6492088496116608
+      },
+      "frp": {
+        "edges": [
+          -90.0,
+          -60.0,
+          -40.0,
+          -20.0,
+          0.0,
+          20.0,
+          40.0,
+          60.0,
+          90.0
+        ],
+        "factors": [
+          1.4428235253441604,
+          1.1460823225315733,
+          1.3810326040737755,
+          1.444204649023971,
+          1.5728831204688163,
+          1.6649836219303915,
+          1.1170430200078119,
+          1.1555776513428835
+        ],
+        "global": 1.4428235253441604
+      }
+    },
+    "feature_importance": [
+      {
+        "feature": "log_m_cnt",
+        "importance": 0.634
+      },
+      {
+        "feature": "log_m_frp",
+        "importance": 0.1435
+      },
+      {
+        "feature": "abs_lat",
+        "importance": 0.0187
+      },
+      {
+        "feature": "log_m_n_plat",
+        "importance": 0.0
+      },
+      {
+        "feature": "m_mean_frp",
+        "importance": -0.0013
+      },
+      {
+        "feature": "lat",
+        "importance": -0.0076
+      }
+    ]
+  },
+  "epoch": "2023-12-01",
+  "harmonized_table": {
+    "rows": 6965331,
+    "totals": {
+      "modis_raw": 10856250.0,
+      "viirs_raw": 28445355.0,
+      "harmonized": 51521504.0,
+      "modis_converted": 51772816.0
+    },
+    "days": 1079,
+    "modis_only_days_converted": 406,
+    "viirs_observed_days": 673,
+    "first_day": "2023-12-01",
+    "last_day": "2026-11-13",
+    "unit": "SNPP-equivalent detections (1 unit = one Suomi-NPP VIIRS detection)"
+  },
+  "risk": {
+    "horizon_days": 7,
+    "grid_deg": 1.0,
+    "trained_on": {
+      "from": "2023-12-29",
+      "to": "2026-03-09",
+      "rows": 1500000
+    },
+    "tested_on": {
+      "from": "2026-03-16",
+      "to": "2026-11-06",
+      "rows": 1907743
+    },
+    "ml": {
+      "mae": 27.835,
+      "r2": 0.4796,
+      "r_log": 0.8204,
+      "total_bias_pct": -0.39
+    },
+    "persistence": {
+      "mae": 29.606,
+      "r2": 0.3148,
+      "r_log": 0.7759,
+      "total_bias_pct": 0.39
+    },
+    "climatology": {
+      "mae": 46.883,
+      "r2": 0.1028,
+      "r_log": 0.5092,
+      "total_bias_pct": -17.02
+    },
+    "surge_definition": "next-7-day total >= 43 (VIIRS-eq. detections) and >= 2x the trailing 4-week weekly mean",
+    "surge_rate_pct": 5.04,
+    "surge_auc": {
+      "ml": 0.7437,
+      "persistence": 0.7627
+    },
+    "as_of": "2026-11-13",
+    "forecast_cells": 7909
+  }
+}

@@ -1,0 +1,14 @@
+services:
+  orbitsync:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      FIRMS_MAP_KEY: ${FIRMS_MAP_KEY:-}          # put it in a .env file next to this file, or export it
+      LIVE_ENABLED: ${LIVE_ENABLED:-1}
+      LIVE_REFRESH_MINUTES: ${LIVE_REFRESH_MINUTES:-180}
+    volumes:
+      - live-cache:/app/data/live
+    restart: unless-stopped
+volumes:
+  live-cache:

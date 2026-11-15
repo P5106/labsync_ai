@@ -1,0 +1,10 @@
+node_modules/
+frontend/build/
+__pycache__/
+*.pyc
+data/raw/
+data/processed/platform_cellday.npz
+data/processed/*.log
+.env
+data/live/
+data/processed/firms_parts/
