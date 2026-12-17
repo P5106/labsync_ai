@@ -1,6 +1,6 @@
 Flask
 pandas
-scikit-learn
+scikit-learn==1.7.1
 joblib
 numpy
 requests
