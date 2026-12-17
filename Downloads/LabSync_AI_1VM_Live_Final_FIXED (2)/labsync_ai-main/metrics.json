@@ -1,0 +1,19 @@
+{
+  "accuracy": 0.8889,
+  "precision": 0.75,
+  "recall": 1.0,
+  "f1": 0.8571,
+  "test_rows": 9,
+  "training_rows": 32,
+  "features": [
+    "temperature",
+    "cpu_usage",
+    "ram_usage",
+    "disk_usage",
+    "disk_health",
+    "system_errors",
+    "crash_count",
+    "uptime_hours",
+    "age_years"
+  ]
+}

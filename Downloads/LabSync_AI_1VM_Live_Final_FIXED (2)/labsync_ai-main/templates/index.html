@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PredictLab AI | Predictive Maintenance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>
+<div id="roleChooser" class="role-screen">
+  <div class="role-card">
+    <div class="role-brand"><div class="brand-mark">P</div><div><strong>Labsync AI</strong><span>Smart Laboratory Management</span></div></div>
+    <div class="role-eyebrow">WELCOME TO THE LAB</div>
+    <h1>Choose how you want to continue</h1>
+    <p class="role-subtitle">Select your role to access the appropriate PredictLab AI workspace.</p>
+    <div class="role-options">
+      <button class="role-option" type="button" onclick="chooseRole('student')"><span class="role-icon">👨‍🎓</span><span><b>Student</b><small>Login and start your lab session</small></span><strong>→</strong></button>
+      <button class="role-option" type="button" onclick="chooseRole('professor')"><span class="role-icon">👨‍🏫</span><span><b>Professor</b><small>Open the PredictLab AI dashboard</small></span><strong>→</strong></button>
+    </div>
+  </div>
+</div>
+
+<div id="studentScreen" class="student-screen hidden">
+  <div class="student-card">
+    <div class="role-brand"><div class="brand-mark">P</div><div><strong>Labsync AI</strong><span>Student Lab Session</span></div></div>
+    <div id="studentLoginView">
+      <div class="role-eyebrow">STUDENT ACCESS</div>
+      <h1>Start your lab session</h1>
+      <p class="role-subtitle">Enter your details to register this computer usage session.</p>
+      <form id="studentLoginForm" class="student-form">
+        <label>Student Name<input id="studentName" required placeholder="Enter your full name"></label>
+        <label>Unique Student ID<input id="studentId" required placeholder="e.g. ST1023"></label>
+        <label>PC Number<input id="pcNumber" required placeholder="e.g. PC-12"></label>
+        <button class="primary-action" type="submit">Login to Lab</button>
+        <button class="secondary-action" type="button" onclick="backToRoles()">← Back</button>
+      </form>
+      <div id="studentError" class="form-error"></div>
+    </div>
+    <div id="studentWorkspace" class="hidden">
+      <div class="login-success">✓ Login Successful</div>
+      <h1 id="studentWelcome">Welcome</h1>
+      <p class="role-subtitle">Your lab session is now registered. Complete your work and click <b>Logout</b> before shutting down this computer.</p>
+      <div class="session-summary">
+        <div><small>Student</small><b id="sessionStudent">—</b></div>
+        <div><small>Unique ID</small><b id="sessionId">—</b></div>
+        <div><small>PC</small><b id="sessionPc">—</b></div>
+        <div><small>Login Time</small><b id="sessionLogin">—</b></div>
+      </div>
+      <div class="student-notice">⚠️ <b>Important:</b> Logout is required before you shut down or leave the lab computer.</div>
+      <button class="primary-action logout-action" type="button" onclick="studentLogout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<div id="professorScreen" class="hidden">
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">P</div>
+      <div><strong>Labsync ai</strong><span>AI Maintenance</span></div>
+    </div>
+    <nav>
+      <a class="active" href="#"><span>▦</span> Overview</a>
+      <a href="#machines"><span>▣</span> Lab Computers</a>
+      <a href="#queue"><span>↗</span> Maintenance Queue</a>
+      <a href="#details"><span>◉</span> Diagnostics</a>
+    </nav>
+    <div class="side-card">
+      <div class="live-dot"></div>
+      <strong>Monitoring system</strong>
+      <p>AI engine is ready to analyze lab equipment.</p>
+    </div>
+    <div class="sidebar-foot">Labsync AI v2.0<br><span>Hackathon Prototype</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">PREDICTIVE MAINTENANCE PLATFORM</div>
+        <h1>Lab Health Overview</h1>
+        <p>Monitor computer health and identify machines that need preventive maintenance.</p>
+      </div>
+      <button class="simulate-btn" type="button" onclick="simulate()"><span>↻</span> Analyze 50 PCs</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">AI-POWERED LAB MONITORING</div>
+        <h2>Know which computer needs attention <em>before</em> it fails.</h2>
+        <p>Random Forest risk prediction + explainable maintenance recommendations.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="orb"></div>
+        <div class="pulse p1"></div><div class="pulse p2"></div><div class="pulse p3"></div>
+        <div class="ai-chip">AI</div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat total"><span class="stat-icon">▣</span><div><small>Total machines</small><b id="total">0</b><span>Lab inventory</span></div></div>
+      <div class="stat healthy"><span class="stat-icon">✓</span><div><small>Healthy</small><b id="healthy">0</b><span>Normal operation</span></div></div>
+      <div class="stat risk"><span class="stat-icon">!</span><div><small>At risk</small><b id="risk">0</b><span>Preventive action</span></div></div>
+      <div class="stat critical"><span class="stat-icon">×</span><div><small>Critical</small><b id="critical">0</b><span>Immediate attention</span></div></div>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel machines" id="machines">
+        <div class="panel-head">
+          <div><h3>Lab Computers</h3><p>Live health assessment across the laboratory</p></div>
+          <div class="legend"><span><i class="dot green"></i>Healthy</span><span><i class="dot amber"></i>At Risk</span><span><i class="dot red"></i>Critical</span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Computer</th><th>Temperature</th><th>CPU</th><th>RAM</th><th>Disk health</th><th>Errors</th><th>Risk</th><th>Status</th></tr></thead>
+            <tbody id="table"><tr><td colspan="8" class="empty">Click <b>Analyze 50 PCs</b> to start the lab health assessment.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel queue" id="queue">
+        <div class="panel-head">
+          <div><h3>Maintenance Queue</h3><p>Highest-risk machines first</p></div>
+          <span class="queue-count" id="queueCount">0</span>
+        </div>
+        <div id="queueList" class="queue-list"><div class="empty-card">No machines analyzed yet.</div></div>
+      </div>
+    </section>
+
+    <section class="panel usage-panel" id="usage">
+      <div class="panel-head">
+        <div><h3>Student & PC Usage</h3><p>Track which student is using each computer and for how long</p></div>
+        <div class="usage-actions"><span class="active-count" id="activeStudentCount">0 Active</span><button type="button" class="refresh-btn" onclick="loadStudentSessions()">↻ Refresh</button></div>
+      </div>
+      <div class="table-wrap usage-table-wrap">
+        <table>
+          <thead><tr><th>PC</th><th>Student</th><th>Unique ID</th><th>Login Time</th><th>Logout Time</th><th>Duration</th><th>Status</th></tr></thead>
+          <tbody id="usageTable"><tr><td colspan="7" class="empty">No student sessions recorded yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel details-panel" id="details">
+      <div class="panel-head">
+        <div><h3>Machine Diagnostics</h3><p>Explainable AI breakdown for the selected computer</p></div>
+        <span class="ai-badge">AI EXPLAINABILITY</span>
+      </div>
+      <div id="detailsContent" class="details-empty">
+        <div class="big-ai">AI</div>
+        <div><strong>Select a computer</strong><span>Click any row above to view risk factors and recommended actions.</span></div>
+      </div>
+    </section>
+    <footer> Labsync AI • Predictive maintenance prototype • Risk estimates are based on available system-health indicators.</footer>
+  </main>
+</div>
+</div>
+<script src="/static/app.js?v=4"></script>
+</body>
+</html>
